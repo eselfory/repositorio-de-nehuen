@@ -1,0 +1,26 @@
+{
+  "name": "kiosko-app",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "npm run dev --workspace=apps/backend",
+    "dev:frontend": "npm run dev --workspace=apps/frontend",
+    "build": "npm run build --workspace=apps/backend && npm run build --workspace=apps/frontend",
+    "verify": "npm run db:seed && npm run build && npm audit && npm run happy:api && npm run stress:api && npm run audit:api && npm run smoke:ui",
+    "audit:api": "node scripts/audit-api.cjs",
+    "happy:api": "node scripts/happy-api.cjs",
+    "stress:api": "node scripts/stress-api.cjs",
+    "smoke:ui": "node scripts/smoke-ui.cjs",
+    "db:generate": "npm run db:generate --workspace=apps/backend",
+    "db:push": "npm run db:push --workspace=apps/backend",
+    "db:seed": "npm run db:seed --workspace=apps/backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "playwright": "^1.60.0"
+  }
+}

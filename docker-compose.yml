@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: kiosko_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: kiosko_db
+      POSTGRES_USER: kiosko_user
+      POSTGRES_PASSWORD: kiosko_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kiosko_user -d kiosko_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
